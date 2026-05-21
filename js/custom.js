@@ -809,7 +809,93 @@ $(function () {
 
     animate();
   };
+  
+  // Live Typing Terminal Diagnostics
+  var initTerminalDiagnostics = function () {
+    var terminal = document.getElementById('cyber-terminal');
+    if (!terminal) return;
+
+    var lines = [
+      'Initializing CodeEye Studio protocol v2.0...',
+      'SYSTEM: ONLINE // ENCRYPTED_TUNNEL: SECURE',
+      'Scanning digital assets... [OK]',
+      'Deploying state-of-the-art frameworks... [DONE]',
+      'Active Agents: [BUILD, ELEVATE, OPTIMIZE]',
+      'We do it, so you don\'t have to.'
+    ];
+
+    var lineIndex = 0;
+    var charIndex = 0;
+    var displayLines = [];
+
+    function typeChar() {
+      if (lineIndex < lines.length) {
+        var currentLine = lines[lineIndex];
+        
+        // Update the current line content
+        var currentText = currentLine.substring(0, charIndex + 1);
+        
+        // Assemble the HTML for all fully typed lines + the typing line
+        var html = '';
+        for (var i = 0; i < displayLines.length; i++) {
+          html += '<div class="terminal-line"><span class="terminal-prompt">></span> <span class="terminal-text">' + displayLines[i] + '</span></div>';
+        }
+        
+        // Add the currently typing line with blinking cursor
+        html += '<div class="terminal-line"><span class="terminal-prompt">></span> <span class="terminal-text">' + currentText + '</span><span class="terminal-cursor"></span></div>';
+        
+        terminal.innerHTML = html;
+        charIndex++;
+        
+        if (charIndex < currentLine.length) {
+          setTimeout(typeChar, 30 + Math.random() * 20);
+        } else {
+          // Line completed: push to displayLines and move to next
+          displayLines.push(currentLine);
+          lineIndex++;
+          charIndex = 0;
+          setTimeout(typeChar, 800);
+        }
+      } else {
+        // Reset terminal and start over after a delay
+        setTimeout(function() {
+          displayLines = [];
+          lineIndex = 0;
+          charIndex = 0;
+          terminal.innerHTML = '';
+          typeChar();
+        }, 5000);
+      }
+    }
+
+    typeChar();
+  };
+
+  // Oscillating Core Telemetry Stats
+  var initDashboardTelemetry = function () {
+    var cpuVal = document.getElementById('cpu-telemetry');
+    var cpuBar = document.getElementById('cpu-bar');
+    var pingVal = document.getElementById('ping-telemetry');
+    var pingBar = document.getElementById('ping-bar');
+
+    if (!cpuVal || !pingVal) return;
+
+    setInterval(function () {
+      // Oscillate CPU between 1.2% and 6.8%
+      var newCpu = (1.5 + Math.random() * 5).toFixed(1);
+      cpuVal.textContent = newCpu + '%';
+      if (cpuBar) cpuBar.style.width = (parseFloat(newCpu) * 10) + '%';
+
+      // Oscillate Ping between 12ms and 24ms
+      var newPing = Math.floor(12 + Math.random() * 12);
+      pingVal.textContent = newPing + 'ms';
+      if (pingBar) pingBar.style.width = (newPing * 3) + '%';
+    }, 2500);
+  };
+
   initHeroCanvas();
+  initTerminalDiagnostics();
+  initDashboardTelemetry();
 });
 
 

@@ -68,9 +68,82 @@
     <div class="interactive-hero" id="home-section">
       <canvas id="hero-canvas"></canvas>
       <div class="container hero-content-wrap">
-        <h1 class="hero-glow-title gsap-reveal-hero">CodeEye Studio</h1>
-        <p class="hero-subtitle gsap-reveal-hero">We do it, so <strong>you don't have to!</strong></p>
-        <p class="gsap-reveal-hero"><a href="#portfolio-section" class="btn btn-primary smoothscroll">Explore Our Work</a></p>
+        <div class="row align-items-center">
+          <!-- Left Column: Agency Slogan & Interactive Terminal -->
+          <div class="col-lg-7 text-left mb-5 mb-lg-0">
+            <div class="hero-tag-system mb-3 gsap-reveal-hero">
+              <span class="cyber-badge"><span class="pulse-indicator"></span> NODE // CE_V2.0</span>
+            </div>
+            <h1 class="hero-glow-title gsap-reveal-hero mb-3">CodeEye Studio</h1>
+            <p class="hero-subtitle gsap-reveal-hero mb-4">
+              We do it, so <strong>you don't have to.</strong>
+            </p>
+            
+            <!-- Terminal Console Glass Card -->
+            <div class="terminal-console-card mb-4 gsap-reveal-hero">
+              <div class="terminal-header d-flex align-items-center justify-content-between">
+                <div class="terminal-buttons">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <div class="terminal-title">ce-terminal@codeeyestudio:~</div>
+                <div class="terminal-status"><span class="pulse-indicator"></span> ONLINE</div>
+              </div>
+              <div class="terminal-body" id="cyber-terminal">
+                <!-- Spanned dynamically via JS -->
+              </div>
+            </div>
+            
+            <div class="hero-actions gsap-reveal-hero">
+              <a href="#contact-section" class="btn btn-primary smoothscroll mr-3">INQUIRE SYSTEM</a>
+              <a href="#portfolio-section" class="btn btn-glass smoothscroll">EXPLORE NODE</a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Cyber-Telemetry Dashboard -->
+          <div class="col-lg-5 d-none d-lg-block">
+            <div class="cyber-telemetry-dashboard gsap-reveal-hero">
+              <div class="dashboard-header d-flex align-items-center justify-content-between">
+                <h3><span class="icon-laptop_mac mr-2 text-primary"></span>CORE TELEMETRY</h3>
+                <span class="badge badge-primary">ACTIVE</span>
+              </div>
+              
+              <div class="dashboard-metric-row">
+                <div class="metric-label">CPU INSTANCE</div>
+                <div class="metric-value" id="cpu-telemetry">2.4%</div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill" id="cpu-bar" style="width: 24%"></div>
+                </div>
+              </div>
+              
+              <div class="dashboard-metric-row">
+                <div class="metric-label">NETWORK LATENCY</div>
+                <div class="metric-value" id="ping-telemetry">18ms</div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill progress-blue" id="ping-bar" style="width: 18%"></div>
+                </div>
+              </div>
+
+              <!-- Sleek Interactive Vector Sphere / Graphic -->
+              <div class="interactive-wireframe-sphere">
+                <div class="sphere-grid"></div>
+                <div class="sphere-overlay"></div>
+              </div>
+              
+              <div class="dashboard-stats-grid">
+                <div class="stat-box">
+                  <span class="stat-num" id="uptime-counter">99.98%</span>
+                  <span class="stat-lbl">UPTIME</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-num" id="projects-counter">42+</span>
+                  <span class="stat-lbl">NODES BUILT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <!-- Home Section end -->
@@ -922,70 +995,44 @@
     <!-- Contact End -->
 
     <!-- Footer begin -->
-    <div class="site-footer">
+    <footer class="site-footer">
       <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <div class="footer-contact">
-              <h3>Contact</h3>
-              <!-- <address>Yet to be determined!</address> -->
-              <ul class="list-unstyled links mb-4">
-                <li><a href="tel://94757142667">+(94) 777 273 403</a></li>
-                <li>
-                  <a href="mailto:info@codeeyestudio.com"
-                    ><span>admin@codeeyestudio.site</span></a
-                  >
-                </li>
-              </ul>
-              <h3>Connect</h3>
-              <ul class="list-unstyled social">
-                <li>
-                  <a href="https://www.instagram.com/codeeyestudio/"
-                    ><span class="icon-instagram"></span
-                  ></a>
-                </li>
-                <li>
-                  <a href="#"><span class="icon-twitter"></span></a>
-                </li>
-                <li>
-                  <a href="#"><span class="icon-facebook"></span></a>
-                </li>
-                <li>
-                  <a href="#"><span class="icon-linkedin"></span></a>
-                </li>
-                <li>
-                  <a href="#"><span class="icon-pinterest"></span></a>
-                </li>
-                <li>
-                  <a href="#"><span class="icon-dribbble"></span></a>
-                </li>
-              </ul>
+        <div class="row align-items-center">
+          <!-- Left side: Brand Logo and Copyright -->
+          <div class="col-md-4 text-center text-md-left mb-3 mb-md-0">
+            <a href="index.html" class="footer-logo d-inline-flex align-items-center">
+              <img src="images/logo/CodeEye-logo.png" alt="CodeEye Logo" />
+              <span>CodeEye Studio</span>
+            </a>
+            <p class="copyright-text mt-2 mb-0">
+              &copy; <script>document.write(new Date().getFullYear());</script> CodeEye Studio. All rights reserved.
+            </p>
+          </div>
+
+          <!-- Middle side: Compact Contact info -->
+          <div class="col-md-4 text-center mb-3 mb-md-0">
+            <div class="footer-contact-inline">
+              <a href="tel://94777273403" class="footer-phone">
+                <span class="icon-phone mr-1"></span> +(94) 777 273 403
+              </a>
+              <a href="mailto:admin@codeeyestudio.site" class="footer-email">
+                <span class="icon-envelope mr-1"></span> admin@codeeyestudio.site
+              </a>
             </div>
           </div>
-        </div>
 
-        <div class="row mt-5">
-          <div class="col-12 text-center">
-            <p>
-              Copyright &copy;
-              <!-- <script data-cfasync="false"
-              src="../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script> -->
-              <script>
-                document.write(new Date().getFullYear());
-              </script>
-              All rights reserved | Made with
-              <i class="icon-heart text-danger" aria-hidden="true"></i> by
-              <a
-                class="CE-disclaimer"
-                href="https://www.instagram.com/codeeyestudio/"
-                target="_blank"
-                >Code Eye Studio.</a
-              >
-            </p>
+          <!-- Right side: Mini Social Icons -->
+          <div class="col-md-4 text-center text-md-right">
+            <ul class="list-unstyled social-minimal mb-0">
+              <li><a href="https://www.instagram.com/codeeyestudio/" target="_blank" title="Instagram"><span class="icon-instagram"></span></a></li>
+              <li><a href="#" title="Twitter"><span class="icon-twitter"></span></a></li>
+              <li><a href="#" title="Facebook"><span class="icon-facebook"></span></a></li>
+              <li><a href="#" title="LinkedIn"><span class="icon-linkedin"></span></a></li>
+            </ul>
           </div>
         </div>
       </div>
-    </div>
+    </footer>
 
 
     <div id="overlayer"></div>
