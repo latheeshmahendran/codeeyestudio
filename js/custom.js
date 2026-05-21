@@ -652,7 +652,165 @@ $(function () {
       });
     }
   }
-})
+  owlSingleSlider();
+
+  // Scroll navbar transition
+  $(window).scroll(function () {
+    if ($(this).scrollTop() > 50) {
+      $('.site-nav').addClass('scrolled');
+    } else {
+      $('.site-nav').removeClass('scrolled');
+    }
+  });
+
+  // Service Card Spotlight Hover Effect
+  $('.service').mousemove(function (e) {
+    var rect = this.getBoundingClientRect(),
+        x = e.clientX - rect.left,
+        y = e.clientY - rect.top;
+    this.style.setProperty('--mouse-x', x + 'px');
+    this.style.setProperty('--mouse-y', y + 'px');
+  });
+
+  // Interactive Particle Grid Mesh Canvas
+  var initHeroCanvas = function () {
+    var canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+
+    var ctx = canvas.getContext('2d');
+    var particles = [];
+    var maxParticles = 90;
+    var connectionDist = 120;
+    var mouse = { x: null, y: null, radius: 150 };
+
+    // Adjust scale for high DPI screens
+    var resize = function () {
+      var rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    };
+    resize();
+    $(window).resize(resize);
+
+    // Track mouse
+    canvas.parentElement.addEventListener('mousemove', function (e) {
+      var rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+
+    canvas.parentElement.addEventListener('mouseleave', function () {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    // Particle constructor
+    var Particle = function () {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.6;
+      this.vy = (Math.random() - 0.5) * 0.6;
+      this.radius = Math.random() * 2 + 1;
+    };
+
+    Particle.prototype.update = function () {
+      this.x += this.vx;
+      this.y += this.vy;
+
+      // Wrap around screen
+      if (this.x < 0) this.x = canvas.width;
+      if (this.x > canvas.width) this.x = 0;
+      if (this.y < 0) this.y = canvas.height;
+      if (this.y > canvas.height) this.y = 0;
+
+      // Mouse interactive push/pull
+      if (mouse.x !== null && mouse.y !== null) {
+        var dx = this.x - mouse.x;
+        var dy = this.y - mouse.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < mouse.radius) {
+          var force = (mouse.radius - dist) / mouse.radius;
+          this.vx += (dx / dist) * force * 0.03;
+          this.vy += (dy / dist) * force * 0.03;
+        }
+      }
+
+      // Max speed limit
+      var speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+      if (speed > 1.2) {
+        this.vx = (this.vx / speed) * 1.2;
+        this.vy = (this.vy / speed) * 1.2;
+      }
+    };
+
+    Particle.prototype.draw = function () {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(193, 253, 23, 0.45)';
+      ctx.fill();
+    };
+
+    // Create particles
+    for (var i = 0; i < maxParticles; i++) {
+      particles.push(new Particle());
+    }
+
+    // Animation Loop
+    var animate = function () {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Update and draw particles
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.update();
+        p.draw();
+      }
+
+      // Draw connections
+      for (var i = 0; i < particles.length; i++) {
+        for (var j = i + 1; j < particles.length; j++) {
+          var p1 = particles[i];
+          var p2 = particles[j];
+          var dx = p1.x - p2.x;
+          var dy = p1.y - p2.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < connectionDist) {
+            var alpha = (connectionDist - dist) / connectionDist * 0.15;
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = 'rgba(193, 253, 23, ' + alpha + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        // Draw line to mouse
+        if (mouse.x !== null && mouse.y !== null) {
+          var p = particles[i];
+          var dx = p.x - mouse.x;
+          var dy = p.y - mouse.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < mouse.radius) {
+            var alpha = (mouse.radius - dist) / mouse.radius * 0.25;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = 'rgba(193, 253, 23, ' + alpha + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animate);
+    };
+
+    animate();
+  };
+  initHeroCanvas();
+});
 
 
 

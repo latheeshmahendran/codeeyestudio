@@ -6,10 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1, shrink-to-fit=no"
     />
-    <meta name="description" content />
-    <meta name="keywords" content />
+    <meta name="description" content="CodeEye Studio - Premium Digital Creative Agency specializing in custom web design, branding, software engineering, marketing, and SEO. We do it, so you don't have to!" />
+    <meta name="keywords" content="digital agency, web design, branding, software development, marketing, seo, glassmorphism, creative studio" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&amp;family=JetBrains+Mono:wght@300;400;700&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/x-icon" href="images/logo/CodeEye-logo.png" />
@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="fonts/flaticon/font/flaticon.css" />
     <link rel="stylesheet" href="css/aos.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <title>Code Eye Studio | We do it, so you dont have to!</title>
+    <title>CodeEye Studio | We do it, so you don't have to!</title>
   </head>
 
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="100">
@@ -33,42 +33,28 @@
       </div>
       <div class="site-mobile-menu-body"></div>
     </div>
-    <nav class="site-nav dark mb-5 site-navbar-target">
-      <div class="container">
+    
+    <nav class="site-nav dark site-navbar-target">
+      <div class="container d-flex align-items-center justify-content-between">
         <div class="site-navigation">
           <a href="index.html" class="CE-logo-main">
-            <img class="CE-logo" src="images/logo/CodeEye-logo.png" />
-            <span class="CE-logo-name">Code Eye Studio</span>
+            <img class="CE-logo" src="images/logo/CodeEye-logo.png" alt="CodeEye Logo" />
+            <span class="CE-logo-name">CodeEye Studio</span>
             <span class="text-primary">.</span>
           </a>
-          <ul
-            class="js-clone-nav d-none d-lg-inline-none site-menu float-right site-nav-wrap"
-          >
+        </div>
+        <div class="d-flex align-items-center">
+          <ul class="js-clone-nav d-none d-lg-inline-block site-menu site-nav-wrap ml-auto">
             <li><a href="#home-section" class="nav-link active">Home</a></li>
             <li><a href="#portfolio-section" class="nav-link">Portfolio</a></li>
             <li><a href="#services-section" class="nav-link">Services</a></li>
             <li><a href="#our-team" class="nav-link">Our Team</a></li>
-            <li><a href="#blog-post" class="nav-link">Blog Post</a></li>
-            <!-- <li class="has-children">
-            <a href="#about-section" class="nav-link">About us</a>
-            <ul class="dropdown">
-              <li><a href="elements.html" class="nav-link">Elements</a></li>
-              <li class="has-children">
-                <a href="#">Menu Two</a>
-                <ul class="dropdown">
-                  <li><a href="#" class="nav-link">Sub Menu One</a></li>
-                  <li><a href="#" class="nav-link">Sub Menu Two</a></li>
-                  <li><a href="#" class="nav-link">Sub Menu Three</a></li>
-                </ul>
-              </li>
-              <li><a href="#" class="nav-link">Menu Three</a></li>
-            </ul>
-          </li> -->
-            <li><a href="#contact-section" class="nav-link">Contact us</a></li>
+            <li><a href="#blog-post" class="nav-link">Blog</a></li>
+            <li><a href="#contact-section" class="nav-link">Contact</a></li>
           </ul>
           <a
             href="#"
-            class="burger ml-auto float-right site-menu-toggle js-menu-toggle d-inline-block d-lg-inline-block"
+            class="burger ml-3 float-right site-menu-toggle js-menu-toggle d-inline-block d-lg-none"
             data-toggle="collapse"
             data-target="#main-navbar"
           >
@@ -79,19 +65,12 @@
     </nav>
 
     <!-- Home Section begin -->
-    <div class="untree_co-section pb-0" id="home-section">
-      <div class="container">
-        <!-- <h1 class="heading gsap-reveal-hero mb-0">Hey! I'm <strong>Space<span class="text-primary">.</span></strong></h1> -->
-        <h2 class="subheading gsap-reveal-hero mb-4">
-          We do it, so you dont have to<span class="text-primary"
-            ><strong>!</strong></span
-          >
-        </h2>
-        <!-- <p class="gsap-reveal-hero"><a href="#" target="_blank" class="btn btn-black">View More</a></p>-->
-
-        <!-- <div class="splineModel">
-        <spline-viewer hint loading-anim-type="spinner-small-dark" url="https://prod.spline.design/L85SF8MdeiGtBujs/scene.splinecode"></spline-viewer>
-      </div> -->
+    <div class="interactive-hero" id="home-section">
+      <canvas id="hero-canvas"></canvas>
+      <div class="container hero-content-wrap">
+        <h1 class="hero-glow-title gsap-reveal-hero">CodeEye Studio</h1>
+        <p class="hero-subtitle gsap-reveal-hero">We do it, so <strong>you don't have to!</strong></p>
+        <p class="gsap-reveal-hero"><a href="#portfolio-section" class="btn btn-primary smoothscroll">Explore Our Work</a></p>
       </div>
     </div>
     <!-- Home Section end -->
@@ -169,14 +148,14 @@
                 <div class="overlay">
                   <span class="wrap-icon icon-link2"></span>
                   <div class="portfolio-item-content">
-                    <h3>Project Number 3</h3>
-                    <p>web, branding</p>
+                    <h3>FinTech Digital Dashboard</h3>
+                    <p>mobile, application, dashboard</p>
                   </div>
                 </div>
                 <img
-                  src="images/img_3.jpg"
+                  src="images/projects/project_3.png"
                   class="lazyload img-fluid"
-                  alt="Images"
+                  alt="FinTech Digital Dashboard"
                 />
               </a>
             </div>
@@ -187,19 +166,19 @@
               <a
                 href="portfolio-single-3.html"
                 class="portfolio-item ajax-load-page isotope-item gsap-reveal-img"
-                data-id="3"
+                data-id="4"
               >
                 <div class="overlay">
                   <span class="wrap-icon icon-link2"></span>
                   <div class="portfolio-item-content">
-                    <h3>Project Number 4</h3>
-                    <p>web, branding</p>
+                    <h3>Cyber Brand Identity</h3>
+                    <p>branding, design, concept</p>
                   </div>
                 </div>
                 <img
-                  src="images/img_4.jpg"
+                  src="images/projects/project_4.png"
                   class="lazyload img-fluid"
-                  alt="Images"
+                  alt="Cyber Brand Identity"
                 />
               </a>
             </div>
@@ -210,19 +189,19 @@
               <a
                 href="portfolio-single-3.html"
                 class="portfolio-item ajax-load-page isotope-item gsap-reveal-img"
-                data-id="3"
+                data-id="5"
               >
                 <div class="overlay">
                   <span class="wrap-icon icon-link2"></span>
                   <div class="portfolio-item-content">
-                    <h3>Project Number 5</h3>
-                    <p>web, branding</p>
+                    <h3>AI Analytics Software</h3>
+                    <p>software, web, analytics</p>
                   </div>
                 </div>
                 <img
-                  src="images/img_5.jpg"
+                  src="images/projects/project_5.png"
                   class="lazyload img-fluid"
-                  alt="Images"
+                  alt="AI Analytics Software"
                 />
               </a>
             </div>
@@ -713,115 +692,62 @@
     </div>
   </div> -->
 
-    <!-- Our Team -->
-    <!-- <div class="untree_co-section" id="our-team">
+    <!-- Our Team begin -->
+    <div class="untree_co-section" id="our-team">
       <div class="container">
         <div class="row mb-5">
           <div class="col-lg-7 text-center mx-auto">
             <h2 class="section-heading gsap-reveal-hero mb-0">
               <strong>Our Team</strong>
             </h2>
-            <p class="gsap-reveal-hero">The Creators of Code Eye Studio</p>
-            <div class="wave gsap-reveal-hero">
-              <svg>
-                <path d="M10,10 L50,100 L90,50"></path>
-              </svg>
+            <p class="gsap-reveal-hero text-primary">The Creators of CodeEye Studio</p>
+          </div>
+        </div>
+        <div class="row">
+          <!-- CEO -->
+          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+            <div class="team-member-card">
+              <img
+                src="images/team/laz.png"
+                alt="Latheesh Mahendran"
+                class="img-fluid"
+              />
+              <h3>Latheesh Mahendran</h3>
+              <span class="role">CEO &amp; Founder</span>
+              <p>Visionary leader guiding the creative and strategic direction of CodeEye Studio to redefine user experiences.</p>
+            </div>
+          </div>
+          
+          <!-- PM -->
+          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="team-member-card">
+              <img
+                src="images/team/mina.png"
+                alt="Mina Fawmy"
+                class="img-fluid"
+              />
+              <h3>Mina Fawmy</h3>
+              <span class="role">Lead Project Manager</span>
+              <p>Ensuring flawless delivery and operational excellence by bridging client needs with engineering capabilities.</p>
+            </div>
+          </div>
+
+          <!-- Engineer -->
+          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="team-member-card">
+              <img
+                src="images/team/nizar.png"
+                alt="Nizar Haider"
+                class="img-fluid"
+              />
+              <h3>Nizar Haider</h3>
+              <span class="role">Lead Chief Engineer - Software</span>
+              <p>Architecting robust digital products and engineering solutions with state-of-the-art scalable technology stacks.</p>
             </div>
           </div>
         </div>
-        <div data-aos="fade-left" data-aos-delay="200">
-          <div class="owl-carousel owl-3-slider"> -->
-
-            <!-- Item 1  begins -->
-            <!-- <div class="item">
-              <div class="testimonial-v1">
-                <img
-                  src="images/team/01-laz.jpg"
-                  alt="Image"
-                  class="img-fluid"
-                />
-                <div class="mb-4">
-                  <h3>Latheesh Mahendran</h3>
-                  <span class="caption">CEO &amp; Founder</span>
-                </div>
-                <blockquote> -->
-                  <!-- <p>
-                    Far far away, behind the word mountains, far from the
-                    countries Vokalia and Consonantia, there live the blind
-                    texts. Separated they live in Bookmarksgrove right at the
-                    coast of the Semantics, a large language ocean.
-                  </p> -->
-                <!-- </blockquote>
-              </div>
-            </div> -->
-            <!-- Item 1 ends -->
-
-            <!-- Item 2 begins -->
-            <!-- <div class="item">
-              <div class="testimonial-v1">
-                <img
-                  src="images/team/02-mina.jpg"
-                  alt="Image"
-                  class="img-fluid"
-                />
-                <div class="mb-4">
-                  <h3>Mina Fawmy</h3>
-                  <span class="caption"
-                    >Lead Project Manager</span
-                  >
-                </div>
-                <blockquote> -->
-                  <!-- <p>
-                    Far far away, behind the word mountains, far from the
-                    countries Vokalia and Consonantia, there live the blind
-                    texts. Separated they live in Bookmarksgrove right at the
-                    coast of the Semantics, a large language ocean.
-                  </p> -->
-                <!-- </blockquote>
-              </div>
-            </div> -->
-            <!-- Item 2 ends -->
-
-            <!-- Item 3 begins -->
-            <!-- <div class="item">
-              <div class="testimonial-v1">
-                <img src="images/person_3.jpg" alt="Image" class="img-fluid" />
-                <div class="mb-4">
-                  <h3>Nizar Haider</h3>
-                  <span class="caption">Lead Chief Engineer - Software</span>
-                </div>
-                <blockquote> -->
-                  <!-- <p>
-                    Far far away, behind the word mountains, far from the
-                    countries Vokalia and Consonantia, there live the blind
-                    texts. Separated they live in Bookmarksgrove right at the
-                    coast of the Semantics, a large language ocean.
-                  </p> -->
-                <!-- </blockquote>
-              </div>
-            </div> -->
-            <!-- Item 3 ends -->
-
-            <!-- Item 4 begins -->
-            <!-- <div class="item">
-            <div class="testimonial-v1">
-              <img src="images/person_4.jpg" alt="Image" class="img-fluid">
-              <div class="mb-4">
-                <h3>Elon Musk</h3>
-                <span class="caption">CEO &amp; Co-Founder</span>
-              </div>
-              <blockquote>
-                <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live
-                  the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large
-                  language ocean.</p>
-              </blockquote>
-            </div>
-          </div> -->
-            <!-- Item 4 ends -->
-          <!-- </div>
-        </div>
       </div>
-    </div> -->
+    </div>
     <!-- Our Team Ends -->
 
     <!-- Blog Post begin -->
@@ -1061,12 +987,6 @@
       </div>
     </div>
 
-    <div class="undercon">
-      <p>
-        Site is under maintenance. Please contact
-        <span>admin@codeeyestudio.site</span> for more information.
-      </p>
-    </div>
 
     <div id="overlayer"></div>
     <div class="loader">
