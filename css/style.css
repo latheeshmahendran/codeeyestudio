@@ -223,13 +223,20 @@ h4,
   }
 
 .CE-logo-main {
-  line-height: 0px;
-  font-size: 55px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
   font-weight: 700;
+  font-size: 20px;
+  color: var(--ceSC) !important;
+  text-decoration: none !important;
 }
 .CE-logo {
-  width: 85px;
-  height: 100%;
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(193, 253, 23, 0.25));
 }
 
 #home-section {
@@ -2426,9 +2433,12 @@ a.CE-disclaimer:hover {
 }
 
 .terminal-header {
-  background: rgba(20, 20, 28, 0.9);
-  padding: 10px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(13, 13, 18, 0.95);
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .terminal-buttons {
@@ -2791,11 +2801,9 @@ a.CE-disclaimer:hover {
   }
 }
 
-/* Fix GSAP Reveal widths for terminal and telemetry dashboards */
-.terminal-console-card.gsap-reveal-hero .reveal-wrap,
-.cyber-telemetry-dashboard.gsap-reveal-hero .reveal-wrap,
-.terminal-console-card.gsap-reveal-hero .reveal-content,
-.cyber-telemetry-dashboard.gsap-reveal-hero .reveal-content {
+/* Fix GSAP Reveal widths for block-level interactive cards */
+.gsap-reveal-hero.reveal-block-layout .reveal-wrap,
+.gsap-reveal-hero.reveal-block-layout .reveal-content {
   display: block !important;
   width: 100% !important;
 }

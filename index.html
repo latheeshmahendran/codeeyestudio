@@ -80,65 +80,69 @@
             </p>
             
             <!-- Terminal Console Glass Card -->
-            <div class="terminal-console-card mb-4 gsap-reveal-hero">
-              <div class="terminal-header d-flex align-items-center justify-content-between">
-                <div class="terminal-buttons">
-                  <span class="dot dot-red"></span>
-                  <span class="dot dot-yellow"></span>
-                  <span class="dot dot-green"></span>
+            <div class="gsap-reveal-hero reveal-block-layout mb-4">
+              <div class="terminal-console-card">
+                <div class="terminal-header d-flex align-items-center justify-content-between">
+                  <div class="terminal-buttons">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                  </div>
+                  <div class="terminal-title">ce-terminal@codeeyestudio:~</div>
+                  <div class="terminal-status"><span class="pulse-indicator"></span> ONLINE</div>
                 </div>
-                <div class="terminal-title">ce-terminal@codeeyestudio:~</div>
-                <div class="terminal-status"><span class="pulse-indicator"></span> ONLINE</div>
-              </div>
-              <div class="terminal-body" id="cyber-terminal">
-                <!-- Spanned dynamically via JS -->
+                <div class="terminal-body" id="cyber-terminal">
+                  <!-- Spanned dynamically via JS -->
+                </div>
               </div>
             </div>
             
             <div class="hero-actions gsap-reveal-hero">
-              <a href="#contact-section" class="btn btn-primary smoothscroll mr-3">INQUIRE SYSTEM</a>
-              <a href="#portfolio-section" class="btn btn-glass smoothscroll">EXPLORE NODE</a>
+              <a href="#contact-section" class="btn btn-primary smoothscroll mr-3">CONTACT US</a>
+              <a href="#portfolio-section" class="btn btn-glass smoothscroll">VIEW PROJECTS</a>
             </div>
           </div>
 
           <!-- Right Column: Interactive Cyber-Telemetry Dashboard -->
           <div class="col-lg-5 d-none d-lg-block">
-            <div class="cyber-telemetry-dashboard gsap-reveal-hero">
-              <div class="dashboard-header d-flex align-items-center justify-content-between">
-                <h3><span class="icon-laptop_mac mr-2 text-primary"></span>CORE TELEMETRY</h3>
-                <span class="badge badge-primary">ACTIVE</span>
-              </div>
-              
-              <div class="dashboard-metric-row">
-                <div class="metric-label">CPU INSTANCE</div>
-                <div class="metric-value" id="cpu-telemetry">2.4%</div>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar-fill" id="cpu-bar" style="width: 24%"></div>
+            <div class="gsap-reveal-hero reveal-block-layout">
+              <div class="cyber-telemetry-dashboard">
+                <div class="dashboard-header d-flex align-items-center justify-content-between">
+                  <h3><span class="icon-laptop_mac mr-2 text-primary"></span>CORE TELEMETRY</h3>
+                  <span class="badge badge-primary">ACTIVE</span>
                 </div>
-              </div>
-              
-              <div class="dashboard-metric-row">
-                <div class="metric-label">NETWORK LATENCY</div>
-                <div class="metric-value" id="ping-telemetry">18ms</div>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar-fill progress-blue" id="ping-bar" style="width: 18%"></div>
+                
+                <div class="dashboard-metric-row">
+                  <div class="metric-label">CPU INSTANCE</div>
+                  <div class="metric-value" id="cpu-telemetry">2.4%</div>
+                  <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="cpu-bar" style="width: 24%"></div>
+                  </div>
                 </div>
-              </div>
+                
+                <div class="dashboard-metric-row">
+                  <div class="metric-label">NETWORK LATENCY</div>
+                  <div class="metric-value" id="ping-telemetry">18ms</div>
+                  <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill progress-blue" id="ping-bar" style="width: 18%"></div>
+                  </div>
+                </div>
 
-              <!-- Sleek Interactive Vector Sphere / Graphic -->
-              <div class="interactive-wireframe-sphere">
-                <div class="sphere-grid"></div>
-                <div class="sphere-overlay"></div>
-              </div>
-              
-              <div class="dashboard-stats-grid">
-                <div class="stat-box">
-                  <span class="stat-num" id="uptime-counter">99.98%</span>
-                  <span class="stat-lbl">UPTIME</span>
+                <!-- Sleek Interactive Vector Sphere / Graphic -->
+                <div class="interactive-wireframe-sphere">
+                  <div class="sphere-grid"></div>
+                  <div class="sphere-overlay"></div>
                 </div>
-                <div class="stat-box">
-                  <span class="stat-num" id="projects-counter">42+</span>
-                  <span class="stat-lbl">NODES BUILT</span>
+                
+                <div class="dashboard-stats-grid">
+                  <div class="stat-box">
+                    <span class="stat-num" id="uptime-counter">99.98%</span>
+                    <span class="stat-lbl">UPTIME</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-num" id="projects-counter">42+</span>
+                    <span class="stat-lbl">NODES BUILT</span>
+                  </div>
                 </div>
               </div>
             </div>
