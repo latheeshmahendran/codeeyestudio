@@ -2027,9 +2027,9 @@ a.CE-disclaimer:hover {
   box-shadow: 0 10px 30px rgba(193, 253, 23, 0.05);
 }
 
-/* Premium Floating Navbar */
+/* Premium Floating Navbar (Non-Sticky Absolute position) */
 .site-nav {
-  position: fixed !important;
+  position: absolute !important;
   top: 25px;
   left: 50%;
   transform: translateX(-50%);
@@ -2047,7 +2047,6 @@ a.CE-disclaimer:hover {
 }
 
 .site-nav.scrolled {
-  top: 12px;
   background: rgba(5, 5, 8, 0.9) !important;
   border-color: rgba(193, 253, 23, 0.25);
   box-shadow: 0 10px 40px rgba(193, 253, 23, 0.08);
@@ -2060,13 +2059,35 @@ a.CE-disclaimer:hover {
   letter-spacing: 0.05em;
   font-size: 13px;
   color: rgba(255, 255, 255, 0.6) !important;
+  position: relative;
+  padding: 10px 15px !important;
+  display: inline-block;
   transition: var(--transition-smooth);
+}
+
+.site-nav .site-navigation .site-menu > li > a::after {
+  content: "";
+  position: absolute;
+  bottom: 0px;
+  left: 15px;
+  right: 15px;
+  height: 2px;
+  background: var(--cePC);
+  box-shadow: 0 0 10px var(--cePC);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .site-nav .site-navigation .site-menu > li > a:hover,
 .site-nav .site-navigation .site-menu > li.active > a {
   color: var(--cePC) !important;
   text-shadow: 0 0 8px var(--color-primary-glow);
+}
+
+.site-nav .site-navigation .site-menu > li > a:hover::after,
+.site-nav .site-navigation .site-menu > li.active > a::after {
+  transform: scaleX(1);
 }
 
 /* Service Card Glass Redesign */
@@ -2768,6 +2789,15 @@ a.CE-disclaimer:hover {
     font-size: 42px;
     margin-bottom: 15px;
   }
+}
+
+/* Fix GSAP Reveal widths for terminal and telemetry dashboards */
+.terminal-console-card.gsap-reveal-hero .reveal-wrap,
+.cyber-telemetry-dashboard.gsap-reveal-hero .reveal-wrap,
+.terminal-console-card.gsap-reveal-hero .reveal-content,
+.cyber-telemetry-dashboard.gsap-reveal-hero .reveal-content {
+  display: block !important;
+  width: 100% !important;
 }
 
 /* © Code Eye Studio 2026 */
