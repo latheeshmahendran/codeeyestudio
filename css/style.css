@@ -4315,6 +4315,105 @@ a.CE-disclaimer:hover {
 
 /* © Code Eye Studio 2026 */
 
+.contact-privacy-note {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.team-link {
+  cursor: default;
+}
+
+.legal-page {
+  min-height: calc(100vh - 190px);
+  padding: 90px 0;
+}
+
+.legal-container {
+  max-width: 840px;
+}
+
+.legal-page h1 {
+  margin: 24px 0 8px;
+  font-size: clamp(42px, 7vw, 72px);
+}
+
+.legal-updated {
+  margin-bottom: 48px;
+  color: var(--cePC);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.legal-page section {
+  margin-bottom: 20px;
+  padding: 28px;
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+
+.legal-page h2 {
+  margin-bottom: 12px;
+  font-size: 23px;
+}
+
+.legal-page section p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.error-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 28px;
+}
+
+.error-terminal {
+  width: min(680px, 100%);
+  padding: 56px;
+  border: 1px solid rgba(193, 253, 23, 0.22);
+  border-radius: 16px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-glow-green);
+  text-align: center;
+}
+
+.error-logo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 28px;
+  object-fit: contain;
+}
+
+.error-terminal h1 {
+  margin: 24px 0 14px;
+  font-size: clamp(42px, 8vw, 76px);
+}
+
+.error-terminal p {
+  margin-bottom: 28px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 575.98px) {
+  .legal-page {
+    padding: 60px 0;
+  }
+
+  .legal-page section,
+  .error-terminal {
+    padding: 24px;
+  }
+}
+
 .project-site-header {
   position: relative;
   z-index: 20;
@@ -4580,6 +4679,11 @@ textarea:focus-visible {
   background: transparent;
   color: var(--ceSC);
   cursor: pointer;
+}
+
+button.burger {
+  border: 0;
+  background: transparent;
 }
 
 .contact-form-status {

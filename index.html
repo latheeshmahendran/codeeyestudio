@@ -8,6 +8,14 @@
     />
     <meta name="description" content="Code Eye Studio - Premium Digital Creative Agency specializing in custom web design, branding, software engineering, marketing, and SEO. We do it, so you don't have to!" />
     <meta name="keywords" content="digital agency, web design, branding, software development, marketing, seo, glassmorphism, creative studio" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Code Eye Studio | Digital Creative &amp; Engineering Agency" />
+    <meta property="og:description" content="Websites, digital products, brand systems, and growth campaigns designed and engineered in Colombo." />
+    <meta property="og:url" content="https://codeeyestudio.site/" />
+    <meta property="og:image" content="https://codeeyestudio.site/images/logo/CodeEye.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://codeeyestudio.site/" />
     <link
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&amp;family=JetBrains+Mono:wght@300;400;700&amp;display=swap"
       rel="stylesheet"
@@ -20,8 +28,21 @@
     <link rel="stylesheet" href="fonts/icomoon/style.css" />
     <link rel="stylesheet" href="fonts/flaticon/font/flaticon.css" />
     <link rel="stylesheet" href="css/aos.css" />
-    <link rel="stylesheet" href="css/style.css?v=20260901-3" />
+    <link rel="stylesheet" href="css/style.css?v=20260901-4" />
     <title>Code Eye Studio | We do it, so you don't have to!</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Code Eye Studio",
+        "url": "https://codeeyestudio.site/",
+        "logo": "https://codeeyestudio.site/images/logo/CodeEye-logo.png",
+        "email": "admin@codeeyestudio.site",
+        "telephone": "+94 777 273 403",
+        "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"},
+        "sameAs": ["https://www.instagram.com/codeeyestudio/"]
+      }
+    </script>
   </head>
 
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="100">
@@ -55,17 +76,16 @@
             <li><a href="#contact-section" class="nav-link">Contact</a></li>
           </ul>
 
-          <a
-            href="#"
+          <button
+            type="button"
             class="burger ml-auto float-right site-menu-toggle js-menu-toggle d-inline-block d-lg-none"
-            role="button"
             aria-label="Open navigation menu"
             aria-expanded="false"
             data-toggle="collapse"
             data-target="#main-navbar"
           >
             <span></span>
-          </a>
+          </button>
         </div>
       </div>
     </nav>
@@ -811,7 +831,7 @@
               <span class="role gsap-reveal-hero">CEO &amp; Founder</span>
               <p class="gsap-reveal-hero">Visionary leader guiding the creative and strategic direction of CodeEye Studio to redefine user experiences.</p>
               <div class="team-link gsap-reveal-hero">
-                <span>VIEW DOSSIER</span> <span class="icon-arrow_forward"></span>
+                <span>STRATEGY &amp; CREATIVE DIRECTION</span>
               </div>
             </div>
           </div>
@@ -832,7 +852,7 @@
               <span class="role gsap-reveal-hero">Lead Project Manager</span>
               <p class="gsap-reveal-hero">Ensuring flawless delivery and operational excellence by bridging client needs with engineering capabilities.</p>
               <div class="team-link gsap-reveal-hero">
-                <span>VIEW DOSSIER</span> <span class="icon-arrow_forward"></span>
+                <span>DELIVERY &amp; CLIENT OPERATIONS</span>
               </div>
             </div>
           </div>
@@ -853,7 +873,7 @@
               <span class="role gsap-reveal-hero">Lead Chief Engineer</span>
               <p class="gsap-reveal-hero">Architecting robust digital products and engineering solutions with state-of-the-art scalable technology stacks.</p>
               <div class="team-link gsap-reveal-hero">
-                <span>VIEW DOSSIER</span> <span class="icon-arrow_forward"></span>
+                <span>SOFTWARE ARCHITECTURE</span>
               </div>
             </div>
           </div>
@@ -1028,10 +1048,11 @@
               <form id="contact-form" novalidate>
                 <div class="row">
                   <div class="col-lg-6 form-group">
-                    <label class="form-label" for="contact-first-name">FIRST NAME</label>
+                    <label class="form-label" for="contact-first-name">FIRST NAME <span aria-hidden="true">*</span></label>
                     <input
                       id="contact-first-name"
                       name="firstName"
+                      autocomplete="given-name"
                       type="text"
                       class="form-control"
                       placeholder="ENTER FIRSTNAME..."
@@ -1039,10 +1060,11 @@
                     />
                   </div>
                   <div class="col-lg-6 form-group">
-                    <label class="form-label" for="contact-last-name">LAST NAME</label>
+                    <label class="form-label" for="contact-last-name">LAST NAME <span aria-hidden="true">*</span></label>
                     <input
                       id="contact-last-name"
                       name="lastName"
+                      autocomplete="family-name"
                       type="text"
                       class="form-control"
                       placeholder="ENTER LASTNAME..."
@@ -1052,10 +1074,11 @@
                 </div>
                 <div class="row">
                   <div class="col-lg-12 form-group">
-                    <label class="form-label" for="contact-email">EMAIL ADDRESS</label>
+                    <label class="form-label" for="contact-email">EMAIL ADDRESS <span aria-hidden="true">*</span></label>
                     <input
                       id="contact-email"
                       name="email"
+                      autocomplete="email"
                       type="email"
                       class="form-control"
                       placeholder="ENTER SECURE EMAIL..."
@@ -1065,7 +1088,7 @@
                 </div>
                 <div class="row">
                   <div class="col-lg-12 form-group">
-                    <label class="form-label" for="contact-message">MESSAGE LOG</label>
+                    <label class="form-label" for="contact-message">MESSAGE LOG <span aria-hidden="true">*</span></label>
                     <textarea
                       name="message"
                       id="contact-message"
@@ -1082,7 +1105,8 @@
                     <button type="submit" class="btn btn-cyber-submit">
                       <span>INITIALIZE TRANSMISSION</span> <span class="icon-arrow_forward"></span>
                     </button>
-                    <p id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></p>
+                    <p id="contact-form-status" class="contact-form-status" role="alert" aria-live="polite"></p>
+                    <p class="contact-privacy-note">Your message opens in your email app and is only used to respond to your enquiry. <a href="privacy.html">Privacy details</a>.</p>
                   </div>
                 </div>
               </form>
@@ -1179,6 +1203,8 @@
                 <li><a href="#portfolio-section"><span class="link-num">02.</span> Portfolio Deck</a></li>
                 <li><a href="#about-section"><span class="link-num">03.</span> Operatives Info</a></li>
                 <li><a href="#contact-section"><span class="link-num">04.</span> Gateway Transceiver</a></li>
+                <li><a href="privacy.html"><span class="link-num">05.</span> Privacy Protocol</a></li>
+                <li><a href="terms.html"><span class="link-num">06.</span> Terms of Service</a></li>
               </ul>
             </div>
           </div>
