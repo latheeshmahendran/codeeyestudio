@@ -4315,6 +4315,144 @@ a.CE-disclaimer:hover {
 
 /* © Code Eye Studio 2026 */
 
+.hero-positioning {
+  max-width: 720px;
+  margin: -8px auto 28px;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: var(--font-sans, var(--font-heading));
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.about-lead {
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.45;
+}
+
+.about-copy {
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.studio-proof-grid,
+.process-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.studio-proof-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.studio-proof-card,
+.process-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  transition: var(--transition-smooth);
+}
+
+.studio-proof-card {
+  min-height: 170px;
+  padding: 32px 28px;
+}
+
+.studio-proof-card:hover,
+.process-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(193, 253, 23, 0.25);
+  box-shadow: 0 18px 40px rgba(193, 253, 23, 0.05);
+}
+
+.proof-code,
+.process-number {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--cePC);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.studio-proof-card strong {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--ceSC);
+  font-family: var(--font-heading);
+  font-size: 20px;
+}
+
+.studio-proof-card > span:last-child,
+.process-card p {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.process-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 36px;
+}
+
+.process-card {
+  min-height: 255px;
+  padding: 34px 26px;
+}
+
+.process-card h3 {
+  margin-bottom: 14px;
+  color: var(--ceSC);
+  font-size: 21px;
+}
+
+.process-card p {
+  margin-bottom: 0;
+}
+
+.process-cta {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.service-link:focus,
+.service-link:hover {
+  color: var(--cePC);
+}
+
+@media (max-width: 991.98px) {
+  .studio-proof-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-positioning {
+    font-size: 15px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-card {
+    min-height: auto;
+  }
+}
+
 /* Accessibility and resilient interaction layer */
 .skip-link {
   position: fixed;
