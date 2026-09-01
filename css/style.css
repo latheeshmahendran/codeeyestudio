@@ -4315,6 +4315,92 @@ a.CE-disclaimer:hover {
 
 /* © Code Eye Studio 2026 */
 
+.project-site-header {
+  position: relative;
+  z-index: 20;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border-glass);
+  background: rgba(5, 5, 8, 0.9);
+  backdrop-filter: blur(14px);
+}
+
+.project-header-inner,
+.project-site-footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.project-site-header .CE-logo-main {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.project-site-header .CE-logo {
+  width: 44px;
+  height: 44px;
+  margin-right: 10px;
+  object-fit: contain;
+}
+
+.project-site-header .CE-logo-name {
+  color: var(--ceSC);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.project-back-link,
+.project-next-link {
+  color: var(--cePC);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.project-site-footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--border-glass);
+  color: rgba(255, 255, 255, 0.38);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.portfolio-single-inner > h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.08;
+}
+
+@media (max-width: 575.98px) {
+  .project-header-inner,
+  .project-site-footer .container {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .project-site-header .CE-logo-name {
+    font-size: 17px;
+  }
+
+  .project-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 .hero-positioning {
   max-width: 720px;
   margin: -8px auto 28px;
