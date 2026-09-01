@@ -4314,3 +4314,77 @@ a.CE-disclaimer:hover {
 }
 
 /* © Code Eye Studio 2026 */
+
+/* Accessibility and resilient interaction layer */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100000;
+  padding: 12px 18px;
+  border: 1px solid var(--cePC);
+  border-radius: 8px;
+  background: var(--bg-deep);
+  color: var(--cePC);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid rgba(193, 253, 23, 0.35);
+  outline-offset: 3px;
+}
+
+.anchor-target {
+  position: absolute;
+  top: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--cePC) !important;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 5px rgba(193, 253, 23, 0.16) !important;
+}
+
+.mobile-menu-close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ceSC);
+  cursor: pointer;
+}
+
+.contact-form-status {
+  min-height: 24px;
+  margin: 14px 0 0;
+  color: var(--cePC);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.was-validated .form-control:invalid {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 12px rgba(255, 107, 107, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .gsap-reveal-hero .reveal-wrap .reveal-content,
+  .gsap-reveal-img .reveal-wrap .reveal-content {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+}

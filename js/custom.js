@@ -21,8 +21,22 @@ $(function () {
       return;
     }
 
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hasBooted = false;
+    try {
+      hasBooted = window.sessionStorage.getItem('codeeye-boot-complete') === 'true';
+    } catch (error) {
+      hasBooted = false;
+    }
+
+    if (reduceMotion || hasBooted) {
+      $loader.remove();
+      $overlayer.remove();
+      return;
+    }
+
     var percent = 0;
-    var duration = 2200; // Simulated loading time in ms
+    var duration = 900;
     var intervalTime = 30; // Milliseconds per update
     var startTime = Date.now();
 
@@ -31,11 +45,11 @@ $(function () {
     var $logsListEl = $('#loader-logs-list');
 
     var logs = [
-      { time: 300, text: '> GATEWAY SECURE_PORT_443... [ SUCCESS ]', type: 'success' },
-      { time: 750, text: '> LOADING CORE_COCKPIT_OS... [ OK ]', type: 'info' },
-      { time: 1200, text: '> COORD LINK [ 6.9116° N, 79.8686° E ]', type: '' },
-      { time: 1650, text: '> BIOMETRICS & SHIELDS... [ ONLINE ]', type: 'success' },
-      { time: 2000, text: '> MEMORY BUFFER SYNCED... [ OK ]', type: 'info' }
+      { time: 120, text: '> GATEWAY SECURE_PORT_443... [ SUCCESS ]', type: 'success' },
+      { time: 300, text: '> LOADING CORE_COCKPIT_OS... [ OK ]', type: 'info' },
+      { time: 480, text: '> COORD LINK [ 6.9116° N, 79.8686° E ]', type: '' },
+      { time: 650, text: '> BIOMETRICS & SHIELDS... [ ONLINE ]', type: 'success' },
+      { time: 800, text: '> MEMORY BUFFER SYNCED... [ OK ]', type: 'info' }
     ];
 
     var logsTriggered = {};
@@ -92,6 +106,11 @@ $(function () {
 
       if (percent >= 100) {
         clearInterval(bootInterval);
+        try {
+          window.sessionStorage.setItem('codeeye-boot-complete', 'true');
+        } catch (error) {
+          // Storage is optional; the preloader still completes normally.
+        }
         
         // Final fadeout delay for visual satisfaction
         setTimeout(function() {
@@ -101,7 +120,7 @@ $(function () {
           $overlayer.fadeOut(800, function() {
             $(this).remove(); // clean DOM
           });
-        }, 300);
+        }, 100);
       }
     }, intervalTime);
   };
@@ -173,6 +192,11 @@ $(function () {
         $('body').addClass('offcanvas-menu');
         $('body').find('.js-menu-toggle').addClass('active');
       }
+      var isOpen = $('body').hasClass('offcanvas-menu');
+      $('.site-menu-toggle').attr({
+        'aria-expanded': isOpen,
+        'aria-label': isOpen ? 'Close navigation menu' : 'Open navigation menu'
+      });
     })
 
     // click outisde offcanvas
@@ -1035,6 +1059,35 @@ $(function () {
     setInterval(updateClock, 1000);
   };
 
+  var initAccessibleContactForm = function () {
+    var form = document.getElementById('contact-form');
+    var status = document.getElementById('contact-form-status');
+    if (!form || !status) return;
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        status.textContent = 'Please complete every required field before transmitting.';
+        var invalidField = form.querySelector(':invalid');
+        if (invalidField) invalidField.focus();
+        return;
+      }
+
+      var data = new FormData(form);
+      var sender = (data.get('firstName') + ' ' + data.get('lastName')).trim();
+      var subject = encodeURIComponent('Project enquiry from ' + sender);
+      var body = encodeURIComponent(
+        'Name: ' + sender + '\n' +
+        'Email: ' + data.get('email') + '\n\n' +
+        data.get('message')
+      );
+      status.textContent = 'Opening your email app with the transmission prepared.';
+      window.location.href = 'mailto:admin@codeeyestudio.site?subject=' + subject + '&body=' + body;
+    });
+  };
+
+  initAccessibleContactForm();
   initHeroCanvas();
   initTerminalDiagnostics();
   initDashboardTelemetry();
