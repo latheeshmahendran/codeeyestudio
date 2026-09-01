@@ -8,8 +8,105 @@ $(function () {
 
   'use strict';
 
-  $(".loader").delay(50).fadeOut("slow");
-  $("#overlayer").delay(50).fadeOut("slow");
+  // Futuristic Cockpit Boot Preloader Sequence
+  var startBootSequence = function() {
+    var $loader = $(".loader");
+    var $overlayer = $("#overlayer");
+    var $percentEl = $('#loader-percent');
+
+    // If preloader elements are not in the page or are not the advanced preloader, fade out instantly
+    if ($percentEl.length === 0) {
+      $loader.delay(50).fadeOut("slow");
+      $overlayer.delay(50).fadeOut("slow");
+      return;
+    }
+
+    var percent = 0;
+    var duration = 2200; // Simulated loading time in ms
+    var intervalTime = 30; // Milliseconds per update
+    var startTime = Date.now();
+
+    var $progressEl = $('#loader-progress-fill');
+    var $statusEl = $('#loader-status-msg');
+    var $logsListEl = $('#loader-logs-list');
+
+    var logs = [
+      { time: 300, text: '> GATEWAY SECURE_PORT_443... [ SUCCESS ]', type: 'success' },
+      { time: 750, text: '> LOADING CORE_COCKPIT_OS... [ OK ]', type: 'info' },
+      { time: 1200, text: '> COORD LINK [ 6.9116° N, 79.8686° E ]', type: '' },
+      { time: 1650, text: '> BIOMETRICS & SHIELDS... [ ONLINE ]', type: 'success' },
+      { time: 2000, text: '> MEMORY BUFFER SYNCED... [ OK ]', type: 'info' }
+    ];
+
+    var logsTriggered = {};
+
+    var bootInterval = setInterval(function() {
+      var elapsed = Date.now() - startTime;
+      percent = Math.min(100, Math.floor((elapsed / duration) * 100));
+
+      // Update percent text with padded zeroes if < 10
+      var percentStr = (percent < 10 ? '0' : '') + percent + '%';
+      $percentEl.text(percentStr);
+
+      // Update progress bar
+      if ($progressEl.length) {
+        $progressEl.css('width', percent + '%');
+      }
+
+      // Update status messages
+      if ($statusEl.length) {
+        if (percent < 15) {
+          $statusEl.text('> DEPLOYING COCKPIT BOOT PROTOCOL...');
+        } else if (percent < 35) {
+          $statusEl.text('> COGNITIVE STACK LOAD: IN PROGRESS...');
+        } else if (percent < 55) {
+          $statusEl.text('> HANDSHAKE TRANSCEIVER NODE_443...');
+        } else if (percent < 75) {
+          $statusEl.text('> ESTABLISHED NODE LOCATION MAP...');
+        } else if (percent < 90) {
+          $statusEl.text('> OPTIMIZING CYBER GLOW MATRICES...');
+        } else {
+          $statusEl.text('> BOOT SEQUENCE COMPLETE. ONLINE.');
+        }
+      }
+
+      // Trigger log messages based on elapsed time
+      if ($logsListEl.length) {
+        logs.forEach(function(log, idx) {
+          if (elapsed >= log.time && !logsTriggered[idx]) {
+            logsTriggered[idx] = true;
+            var logClass = 'terminal-log-item';
+            if (log.type === 'success') {
+              logClass += ' success';
+            } else if (log.type === 'info') {
+              logClass += ' info';
+            }
+            var $logItem = $('<li class="' + logClass + '">' + log.text + '</li>');
+            $logsListEl.append($logItem);
+            
+            // Auto-scroll logs container to bottom if full
+            $logsListEl.animate({ scrollTop: $logsListEl[0].scrollHeight }, 100);
+          }
+        });
+      }
+
+      if (percent >= 100) {
+        clearInterval(bootInterval);
+        
+        // Final fadeout delay for visual satisfaction
+        setTimeout(function() {
+          $loader.fadeOut(600, function() {
+            $(this).remove(); // clean DOM
+          });
+          $overlayer.fadeOut(800, function() {
+            $(this).remove(); // clean DOM
+          });
+        }, 300);
+      }
+    }, intervalTime);
+  };
+
+  startBootSequence();
 
   var siteMenuClone = function () {
 
@@ -663,8 +760,8 @@ $(function () {
     }
   });
 
-  // Service Card Spotlight Hover Effect
-  $('.service').mousemove(function (e) {
+  // Service, Team, and Blog Card Spotlight Hover Effect
+  $('.service, .team-member-card, .post-entry, .contact-form-card, .contact-map-card').mousemove(function (e) {
     var rect = this.getBoundingClientRect(),
         x = e.clientX - rect.left,
         y = e.clientY - rect.top;
@@ -877,27 +974,70 @@ $(function () {
     var cpuBar = document.getElementById('cpu-bar');
     var pingVal = document.getElementById('ping-telemetry');
     var pingBar = document.getElementById('ping-bar');
-
-    if (!cpuVal || !pingVal) return;
+    
+    var footerCpuVal = document.getElementById('footer-cpu-val');
+    var footerCpuBar = document.getElementById('footer-cpu-bar');
 
     setInterval(function () {
       // Oscillate CPU between 1.2% and 6.8%
       var newCpu = (1.5 + Math.random() * 5).toFixed(1);
-      cpuVal.textContent = newCpu + '%';
+      if (cpuVal) cpuVal.textContent = newCpu + '%';
       if (cpuBar) cpuBar.style.width = (parseFloat(newCpu) * 10) + '%';
+      
+      if (footerCpuVal) footerCpuVal.textContent = newCpu + '%';
+      if (footerCpuBar) footerCpuBar.style.width = (parseFloat(newCpu) * 10) + '%';
 
       // Oscillate Ping between 12ms and 24ms
       var newPing = Math.floor(12 + Math.random() * 12);
-      pingVal.textContent = newPing + 'ms';
+      if (pingVal) pingVal.textContent = newPing + 'ms';
       if (pingBar) pingBar.style.width = (newPing * 3) + '%';
     }, 2500);
+  };
+
+  // Smooth Scroll to Top & Scroll Visibility
+  var initScrollToTop = function () {
+    var $btnFloating = $('#scroll-to-top-btn');
+    var $btnInline = $('#escape-inline-btn');
+
+    $(window).scroll(function () {
+      if ($(window).scrollTop() > 300) {
+        if ($btnFloating.length) $btnFloating.addClass('visible');
+      } else {
+        if ($btnFloating.length) $btnFloating.removeClass('visible');
+      }
+    });
+
+    $('#scroll-to-top-btn, #escape-inline-btn').click(function (e) {
+      e.preventDefault();
+      $('html, body').animate({
+        scrollTop: 0
+      }, 1000, 'easeInOutExpo');
+    });
+  };
+
+  // Dynamic system time updater in the footer
+  var initFooterClock = function () {
+    var footerSysTimeVal = document.getElementById('footer-sys-time-val');
+    if (!footerSysTimeVal) return;
+    
+    function updateClock() {
+      var d = new Date();
+      var year = d.getFullYear();
+      var month = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      var hours = String(d.getHours()).padStart(2, '0');
+      var minutes = String(d.getMinutes()).padStart(2, '0');
+      var seconds = String(d.getSeconds()).padStart(2, '0');
+      footerSysTimeVal.textContent = year + '-' + month + '-' + day + ' T ' + hours + ':' + minutes + ':' + seconds;
+    }
+    
+    updateClock();
+    setInterval(updateClock, 1000);
   };
 
   initHeroCanvas();
   initTerminalDiagnostics();
   initDashboardTelemetry();
+  initScrollToTop();
+  initFooterClock();
 });
-
-
-
-
