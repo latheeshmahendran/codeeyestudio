@@ -177,6 +177,8 @@ $(function () {
       if (w > 768) {
         if ($('body').hasClass('offcanvas-menu')) {
           $('body').removeClass('offcanvas-menu');
+          $('.site-mobile-menu').attr('aria-hidden', 'true');
+          $('.site-menu-toggle').attr({ 'aria-expanded': 'false', 'aria-label': 'Open navigation menu' });
         }
       }
     })
@@ -193,11 +195,25 @@ $(function () {
         $('body').find('.js-menu-toggle').addClass('active');
       }
       var isOpen = $('body').hasClass('offcanvas-menu');
+      $('.site-mobile-menu').attr('aria-hidden', !isOpen);
       $('.site-menu-toggle').attr({
         'aria-expanded': isOpen,
         'aria-label': isOpen ? 'Close navigation menu' : 'Open navigation menu'
       });
     })
+
+    $('body').on('click', '.site-mobile-menu .site-nav-wrap a', function () {
+      $('body').removeClass('offcanvas-menu');
+      $('.site-mobile-menu').attr('aria-hidden', 'true');
+      $('.site-menu-toggle').removeClass('active').attr({ 'aria-expanded': 'false', 'aria-label': 'Open navigation menu' });
+    });
+    $(document).on('keydown', function (e) {
+      if (e.key === 'Escape' && $('body').hasClass('offcanvas-menu')) {
+        $('body').removeClass('offcanvas-menu');
+        $('.site-mobile-menu').attr('aria-hidden', 'true');
+        $('.site-menu-toggle').removeClass('active').attr({ 'aria-expanded': 'false', 'aria-label': 'Open navigation menu' }).trigger('focus');
+      }
+    });
 
     // click outisde offcanvas
     $(document).mouseup(function (e) {
@@ -205,6 +221,7 @@ $(function () {
       if (!container.is(e.target) && container.has(e.target).length === 0) {
         if ($('body').hasClass('offcanvas-menu')) {
           $('body').removeClass('offcanvas-menu');
+          $('.site-mobile-menu').attr('aria-hidden', 'true');
           $('body').find('.js-menu-toggle').removeClass('active');
         }
       }
@@ -248,11 +265,11 @@ $(function () {
     }
     $('.js-custom-next-v2').click(function (e) {
       e.preventDefault();
-      owl3.trigger('next.owl.carousel');
+      if (typeof owl3 !== 'undefined' && owl3.length) owl3.trigger('next.owl.carousel');
     })
     $('.js-custom-prev-v2').click(function (e) {
       e.preventDefault();
-      owl3.trigger('prev.owl.carousel');
+      if (typeof owl3 !== 'undefined' && owl3.length) owl3.trigger('prev.owl.carousel');
     })
     if ($('.owl-4-slider').length > 0) {
       var owl4 = $('.owl-4-slider').owlCarousel({
@@ -797,21 +814,23 @@ $(function () {
   var initHeroCanvas = function () {
     var canvas = document.getElementById('hero-canvas');
     if (!canvas) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { canvas.hidden = true; return; }
 
     var ctx = canvas.getContext('2d');
     var particles = [];
-    var maxParticles = 90;
+    var maxParticles = window.innerWidth < 768 ? 28 : 55;
     var connectionDist = 120;
     var mouse = { x: null, y: null, radius: 150 };
 
     // Adjust scale for high DPI screens
     var resize = function () {
       var rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
+      canvas.width = Math.floor(rect.width);
+      canvas.height = Math.floor(rect.height);
+      maxParticles = window.innerWidth < 768 ? 28 : 55;
+      particles.length = 0;
+      for (var i = 0; i < maxParticles; i++) particles.push(new Particle());
     };
-    resize();
-    $(window).resize(resize);
 
     // Track mouse
     canvas.parentElement.addEventListener('mousemove', function (e) {
@@ -849,7 +868,7 @@ $(function () {
         var dx = this.x - mouse.x;
         var dy = this.y - mouse.y;
         var dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius) {
+        if (dist > 0 && dist < mouse.radius) {
           var force = (mouse.radius - dist) / mouse.radius;
           this.vx += (dx / dist) * force * 0.03;
           this.vy += (dy / dist) * force * 0.03;
@@ -864,6 +883,9 @@ $(function () {
       }
     };
 
+    resize();
+    $(window).resize(resize);
+
     Particle.prototype.draw = function () {
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
@@ -871,12 +893,9 @@ $(function () {
       ctx.fill();
     };
 
-    // Create particles
-    for (var i = 0; i < maxParticles; i++) {
-      particles.push(new Particle());
-    }
-
     // Animation Loop
+    var animationFrame;
+    var paused = document.hidden;
     var animate = function () {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -925,10 +944,15 @@ $(function () {
         }
       }
 
-      requestAnimationFrame(animate);
+      if (!paused) animationFrame = requestAnimationFrame(animate);
     };
 
-    animate();
+    document.addEventListener('visibilitychange', function () {
+      paused = document.hidden;
+      if (paused) cancelAnimationFrame(animationFrame);
+      else animate();
+    });
+    if (!paused) animate();
   };
   
   // Live Typing Terminal Diagnostics
@@ -1094,3 +1118,4 @@ $(function () {
   initScrollToTop();
   initFooterClock();
 });
+

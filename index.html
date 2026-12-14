@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="fonts/icomoon/style.css" />
     <link rel="stylesheet" href="fonts/flaticon/font/flaticon.css" />
     <link rel="stylesheet" href="css/aos.css" />
-    <link rel="stylesheet" href="css/style.css?v=20260901-4" />
+    <link rel="stylesheet" href="css/style.css?v=20261214-1" />
     <title>Code Eye Studio | We do it, so you don't have to!</title>
     <script type="application/ld+json">
       {
@@ -47,7 +47,7 @@
 
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="100">
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="site-mobile-menu site-navbar-target">
+    <div class="site-mobile-menu site-navbar-target" id="mobile-navigation" role="navigation" aria-label="Mobile navigation" aria-hidden="true">
       <div class="site-mobile-menu-header">
         <div class="site-mobile-menu-close">
           <button type="button" class="mobile-menu-close js-menu-toggle" aria-label="Close navigation menu">
@@ -58,7 +58,7 @@
       <div class="site-mobile-menu-body"></div>
     </div>
     
-    <nav class="site-nav dark site-navbar-target">
+    <nav class="site-nav dark site-navbar-target" aria-label="Main navigation">
       <div class="container">
         <div class="site-navigation d-flex align-items-center justify-content-between">
           <a href="index.html" class="CE-logo-main">
@@ -80,6 +80,7 @@
             class="burger ml-auto float-right site-menu-toggle js-menu-toggle d-inline-block d-lg-none"
             aria-label="Open navigation menu"
             aria-expanded="false"
+            aria-controls="mobile-navigation"
             data-toggle="collapse"
             data-target="#main-navbar"
           >
@@ -1020,7 +1021,7 @@
                     <button type="submit" class="btn btn-cyber-submit">
                       <span>INITIALIZE TRANSMISSION</span> <span class="icon-arrow_forward"></span>
                     </button>
-                    <p id="contact-form-status" class="contact-form-status" role="alert" aria-live="polite"></p>
+                    <p id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></p>
                     <p class="contact-privacy-note">Your message opens in your email app and is only used to respond to your enquiry. <a href="privacy.html">Privacy details</a>.</p>
                   </div>
                 </div>
@@ -1292,3 +1293,4 @@
     crossorigin="anonymous"></script> -->
   </body>
 </html>
+
