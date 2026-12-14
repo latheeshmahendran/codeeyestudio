@@ -1016,32 +1016,6 @@ $(function () {
     typeChar();
   };
 
-  // Oscillating Core Telemetry Stats
-  var initDashboardTelemetry = function () {
-    var cpuVal = document.getElementById('cpu-telemetry');
-    var cpuBar = document.getElementById('cpu-bar');
-    var pingVal = document.getElementById('ping-telemetry');
-    var pingBar = document.getElementById('ping-bar');
-    
-    var footerCpuVal = document.getElementById('footer-cpu-val');
-    var footerCpuBar = document.getElementById('footer-cpu-bar');
-
-    setInterval(function () {
-      // Oscillate CPU between 1.2% and 6.8%
-      var newCpu = (1.5 + Math.random() * 5).toFixed(1);
-      if (cpuVal) cpuVal.textContent = newCpu + '%';
-      if (cpuBar) cpuBar.style.width = (parseFloat(newCpu) * 10) + '%';
-      
-      if (footerCpuVal) footerCpuVal.textContent = newCpu + '%';
-      if (footerCpuBar) footerCpuBar.style.width = (parseFloat(newCpu) * 10) + '%';
-
-      // Oscillate Ping between 12ms and 24ms
-      var newPing = Math.floor(12 + Math.random() * 12);
-      if (pingVal) pingVal.textContent = newPing + 'ms';
-      if (pingBar) pingBar.style.width = (newPing * 3) + '%';
-    }, 2500);
-  };
-
   // Smooth Scroll to Top & Scroll Visibility
   var initScrollToTop = function () {
     var $btnFloating = $('#scroll-to-top-btn');
@@ -1063,59 +1037,8 @@ $(function () {
     });
   };
 
-  // Dynamic system time updater in the footer
-  var initFooterClock = function () {
-    var footerSysTimeVal = document.getElementById('footer-sys-time-val');
-    if (!footerSysTimeVal) return;
-    
-    function updateClock() {
-      var d = new Date();
-      var year = d.getFullYear();
-      var month = String(d.getMonth() + 1).padStart(2, '0');
-      var day = String(d.getDate()).padStart(2, '0');
-      var hours = String(d.getHours()).padStart(2, '0');
-      var minutes = String(d.getMinutes()).padStart(2, '0');
-      var seconds = String(d.getSeconds()).padStart(2, '0');
-      footerSysTimeVal.textContent = year + '-' + month + '-' + day + ' T ' + hours + ':' + minutes + ':' + seconds;
-    }
-    
-    updateClock();
-    setInterval(updateClock, 1000);
-  };
-
-  var initAccessibleContactForm = function () {
-    var form = document.getElementById('contact-form');
-    var status = document.getElementById('contact-form-status');
-    if (!form || !status) return;
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      if (!form.checkValidity()) {
-        form.classList.add('was-validated');
-        status.textContent = 'Please complete every required field before transmitting.';
-        var invalidField = form.querySelector(':invalid');
-        if (invalidField) invalidField.focus();
-        return;
-      }
-
-      var data = new FormData(form);
-      var sender = (data.get('firstName') + ' ' + data.get('lastName')).trim();
-      var subject = encodeURIComponent('Project enquiry from ' + sender);
-      var body = encodeURIComponent(
-        'Name: ' + sender + '\n' +
-        'Email: ' + data.get('email') + '\n\n' +
-        data.get('message')
-      );
-      status.textContent = 'Opening your email app with the transmission prepared.';
-      window.location.href = 'mailto:admin@codeeyestudio.site?subject=' + subject + '&body=' + body;
-    });
-  };
-
-  initAccessibleContactForm();
   initHeroCanvas();
   initTerminalDiagnostics();
-  initDashboardTelemetry();
   initScrollToTop();
-  initFooterClock();
 });
 

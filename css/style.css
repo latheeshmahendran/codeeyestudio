@@ -1941,6 +1941,11 @@ figure.dotted-bg {
   width;
   }
 
+.portfolio-wrapper #posts.isotope {
+  margin-right: auto;
+  margin-left: auto;
+}
+
 .isotope .item {
   -webkit-transition-property: -webkit-transform, opacity;
   -moz-transition-property: -moz-transform, opacity;
@@ -2410,6 +2415,24 @@ figure.dotted-bg {
   letter-spacing: 0.05em;
 }
 
+.contact-channel-heading {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 12px;
+  color: var(--ceSC);
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.contact-channel-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 34rem;
+  margin-bottom: 28px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.65;
+}
+
 .contact-form-card:hover .contact-status {
   color: var(--cePC);
   text-shadow: 0 0 8px var(--color-primary-glow);
@@ -2472,6 +2495,7 @@ figure.dotted-bg {
   letter-spacing: 0.1em;
   border-radius: 8px;
   display: flex;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
   gap: 10px;
@@ -4743,4 +4767,3 @@ button.burger {
   .hero-actions .btn { margin: 0; }
   .terminal-title { max-width: 52%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
-
