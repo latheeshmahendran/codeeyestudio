@@ -736,14 +736,16 @@ h4,
   }
 
 .site-mobile-menu {
-  width: 300px;
+  width: min(300px, 88vw);
   position: fixed;
   right: 0;
   z-index: 2000;
   padding-top: 20px;
   /* background: var(--ceSC); */
   background: var(--ceBlack);
-  height: calc(100vh);
+  height: 100vh;
+  height: 100dvh;
+  visibility: hidden;
   -webkit-transform: translateX(100%);
   -ms-transform: translateX(100%);
   transform: translateX(100%);
@@ -758,6 +760,7 @@ h4,
     -webkit-transform: translateX(0%);
     -ms-transform: translateX(0%);
   transform: translateX(0%);
+    visibility: visible;
   }
 
   .site-mobile-menu .site-mobile-menu-header {
@@ -790,6 +793,7 @@ h4,
     position: relative;
     padding: 0 20px 20px 20px;
     height: calc(100vh - 52px);
+    height: calc(100dvh - 52px);
   padding-bottom: 150px;
   }
 
@@ -801,7 +805,8 @@ h4,
   }
 
   .site-mobile-menu .site-nav-wrap a {
-    padding: 5px 20px;
+    min-height: 48px;
+    padding: 12px 20px;
     display: block;
     position: relative;
   color: var(--ceSC);
@@ -1899,6 +1904,22 @@ figure.dotted-bg {
     opacity: 1;
   visibility: visible;
   }
+
+@media (hover: none), (pointer: coarse) {
+  .portfolio-item .overlay {
+    opacity: 1;
+    visibility: visible;
+    background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, .82));
+  }
+  .portfolio-item .portfolio-item-content h3 { font-size: 16px; }
+  .portfolio-item .portfolio-item-content p { color: rgba(255, 255, 255, .82); }
+}
+
+.portfolio-item:focus-visible .overlay,
+.portfolio-item:focus .overlay {
+  opacity: 1;
+  visibility: visible;
+}
 
 /* Isotope Transitions
 ------------------------------- */
@@ -4716,3 +4737,10 @@ button.burger {
     transform: none !important;
   }
 }
+
+@media (max-width: 575.98px) {
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .hero-actions .btn { margin: 0; }
+  .terminal-title { max-width: 52%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
